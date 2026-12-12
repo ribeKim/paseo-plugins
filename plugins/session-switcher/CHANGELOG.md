@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Added Korean session labels, time descriptions, settings and help.
+
 ### Deprecated
 
 - Deprecated the plugin: Paseo 0.20 has its own switcher ([getpaseo/paseo#12116](https://github.com/getpaseo/paseo/pull/12116)).
@@ -16,3 +20,5 @@
 - Four styles (list, wheel, focus stack, depth stack), order by last viewed or last activity, 2 to
   15 sessions, and the shortcut, in Settings → Plugins → Session switcher.
 - **Switch session** in the Command Center opens it without a shortcut.
+
+[Unreleased]: https://github.com/961853266hyt/paseo-plugins/compare/session-switcher-v0.1.0...HEAD

@@ -18,7 +18,7 @@ On the canvas:
 
 ## Requirements
 
-Paseo 0.14 or later, daemon and app. The canvas runs in the desktop and web apps; the phone apps show a notice.
+Paseo 0.14 or later, daemon and app. The canvas runs in the desktop and web apps; the phone apps show a notice. The canvas follows the app’s language and supports English, Korean and Simplified Chinese.
 
 Agents get the design tools (`design_create`, `design_list`, `design_read`, `design_resolve_comments`, `design_set_tweaks`) through Paseo's own agent tools, which Paseo 0.15 turns off by default. Turn them on with:
 

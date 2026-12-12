@@ -1,0 +1,57 @@
+{
+  "panelTitle": "별도 질문",
+  "commandDescription": "에이전트의 작업을 중단하지 않고 따로 질문하기",
+  "commandArgument": "[질문]",
+  "commandCenterTitle": "별도 질문 (/btw)",
+  "settingsScreen": "설정",
+  "usage": "사용법: /btw <질문>",
+  "pill": {
+    "title": "별도 질문",
+    "answering": "답변 중…",
+    "answered": "답변 도착",
+    "failed": "답변 없음",
+    "stopped": "중지됨",
+    "idle": "별도 질문"
+  },
+  "thread": {
+    "loadFailed": "별도 질문을 불러오지 못했습니다. {{error}}",
+    "emptyTitle": "아직 별도 질문이 없습니다",
+    "emptyBody": "메시지 입력란에 /btw와 함께 이 대화에 관한 질문을 입력하세요. 에이전트는 계속 작업하며, 질문과 답변은 원래 대화 기록에 남지 않습니다.",
+    "earlier": "이전 질문 {{number}}개 더 있음",
+    "showQuestion": "별도 질문 보기: {{question}}",
+    "answeringSuffix": " (답변 중…)",
+    "latest": "최신 질문",
+    "clearEarlier": "이전 질문 지우기",
+    "clearFailed": "별도 질문을 지우지 못했습니다. {{error}}",
+    "dismiss": "별도 질문 닫기",
+    "answering": "답변 중… {{seconds}}초",
+    "seconds": "{{seconds}}초",
+    "noAnswer": "답변이 없습니다.",
+    "stopped": "중지되었습니다.",
+    "stop": "중지",
+    "stopFailed": "답변을 중지하지 못했습니다. {{error}}",
+    "copy": "복사",
+    "copied": "복사됨",
+    "copiedAnnouncement": "답변을 복사했습니다.",
+    "copyFailed": "답변을 복사하지 못했습니다. {{error}}"
+  },
+  "ask": {
+    "placeholder": "따로 질문하기…",
+    "inputLabel": "별도 질문",
+    "send": "질문 보내기"
+  },
+  "settings": {
+    "section": "별도 질문 (/btw)",
+    "loading": "설정을 불러오는 중…",
+    "tryAgain": "다시 시도",
+    "reload": "새로고침",
+    "restoreDefaults": "기본 설정 복원",
+    "reset": "초기화",
+    "model": "모델",
+    "modelHint": "‘에이전트와 동일’을 선택하면 Claude 에이전트는 현재 모델로, 다른 에이전트는 최신 Sonnet으로 답변합니다. 별도 질문을 할 때마다 Claude Code를 통해 에이전트와 나눈 대화가 Anthropic에 전송됩니다.",
+    "sameAsAgent": "에이전트와 동일",
+    "latestHaiku": "최신 Haiku",
+    "latestSonnet": "최신 Sonnet",
+    "latestOpus": "최신 Opus"
+  }
+}

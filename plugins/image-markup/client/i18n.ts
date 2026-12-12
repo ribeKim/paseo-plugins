@@ -1,6 +1,7 @@
 import * as sdk from "@getpaseo/plugin/client";
 import type { PluginClientContext, PluginTranslations } from "@getpaseo/plugin/client";
 import en from "./locales/en.json";
+import ko from "./locales/ko.json";
 import zhCN from "./locales/zh-CN.json";
 
 type Resource = typeof en;
@@ -13,7 +14,7 @@ type Values = Readonly<Record<string, string>>;
  */
 export const messages: PluginTranslations<Resource> | null =
   typeof sdk.defineTranslations === "function"
-    ? sdk.defineTranslations({ resources: { en, "zh-CN": zhCN } })
+    ? sdk.defineTranslations({ resources: { en, ko, "zh-CN": zhCN } })
     : null;
 
 /** Text for the plugin's own DOM, in the app's language at the moment it is built. */

@@ -12,7 +12,7 @@ As in Claude Code:
 
 Requires Paseo 0.11.2 or later and the Claude Code CLI (`claude`) installed and signed in on the daemon host. Side questions run through that CLI whichever agent you ask about.
 
-On Paseo 0.13 or later the plugin shows its text in the app's language, English or Simplified Chinese; earlier versions show English.
+On Paseo 0.13 or later the plugin shows its text in the app's language, English, Korean or Simplified Chinese; earlier versions show English.
 
 ## Settings
 

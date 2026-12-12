@@ -17,7 +17,7 @@ The editor has:
 
 ## Setup
 
-Requires Paseo 0.12 or later, in the web app or the desktop app. On Paseo 0.13 or later the plugin shows its text in the app's language, English or Simplified Chinese; earlier versions show English.
+Requires Paseo 0.12 or later, in the web app or the desktop app. On Paseo 0.13 or later the plugin shows its text in the app's language, English, Korean or Simplified Chinese; earlier versions show English.
 
 ## What it reads and sends
 

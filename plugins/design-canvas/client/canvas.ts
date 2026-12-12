@@ -505,7 +505,7 @@ export function mountCanvas(options: CanvasOptions): CanvasHandle {
       board.wrap.append(frame);
     }
     board.ready = false;
-    board.frame.srcdoc = buildSrcdoc(board.view.html);
+    board.frame.srcdoc = buildSrcdoc(board.view.html, t("hidden"));
   }
 
   function createBoard(artboard: ArtboardView): Board {
@@ -723,6 +723,7 @@ export function mountCanvas(options: CanvasOptions): CanvasHandle {
     }
     area.addEventListener("keydown", (event) => {
       event.stopPropagation();
+      if (event.isComposing) return;
       if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();
         void go();
@@ -1624,6 +1625,7 @@ export function mountCanvas(options: CanvasOptions): CanvasHandle {
       };
       field.addEventListener("keydown", (event) => {
         event.stopPropagation();
+        if (event.isComposing) return;
         if (event.key === "Enter") {
           event.preventDefault();
           finish(true);
@@ -1912,6 +1914,7 @@ export function mountCanvas(options: CanvasOptions): CanvasHandle {
     }
     area.addEventListener("keydown", (event) => {
       event.stopPropagation();
+      if (event.isComposing) return;
       if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();
         void go();

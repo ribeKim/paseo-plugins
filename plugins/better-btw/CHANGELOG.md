@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Added Korean labels, settings and help for side questions.
+
 ## [0.3.0] - 2026-11-30
 
 ### Added

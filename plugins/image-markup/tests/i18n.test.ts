@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import en from "../client/locales/en.json";
+import ko from "../client/locales/ko.json";
 import zhCN from "../client/locales/zh-CN.json";
 
 type Resource = { readonly [key: string]: string | Resource };
@@ -17,11 +18,11 @@ function leaves(resource: Resource, prefix = ""): Map<string, string> {
 const placeholders = (text: string) => [...text.matchAll(/\{\{\s*(\w+)\s*\}\}/g)].map((m) => m[1]).sort();
 
 describe("translations", () => {
-  test("Chinese has every English key with the same placeholders", () => {
+  test.each([["ko", ko], ["zh-CN", zhCN]] as const)("%s covers every English key and placeholder", (_, resource) => {
     const english = leaves(en);
-    const chinese = leaves(zhCN);
-    expect([...chinese.keys()].sort()).toEqual([...english.keys()].sort());
-    for (const [key, text] of english) expect(placeholders(chinese.get(key)!), key).toEqual(placeholders(text));
+    const translated = leaves(resource);
+    expect([...translated.keys()].sort()).toEqual([...english.keys()].sort());
+    for (const [key, text] of english) expect(placeholders(translated.get(key)!), key).toEqual(placeholders(text));
   });
 
   test("English is used where the app has no translations", async () => {

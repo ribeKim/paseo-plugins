@@ -3,6 +3,8 @@ OVERVIEW.md, so change both together. -->
 
 # Better btw for Paseo
 
+[한국어 사용 안내](OVERVIEW.ko.md)
+
 A [Paseo](https://paseo.sh) plugin that brings Claude Code's `/btw`: ask a quick question about what an agent is doing without interrupting it, and without adding anything to its conversation.
 
 Type `/btw` and a question in an agent's message box, such as `/btw what was the name of that config file again?`. Paseo runs the command in the app and never sends it to the agent, so it works while the agent is busy and leaves the running turn alone. In the web and desktop app the answer streams into a Side questions panel in the Explorer sidebar, beside the chat, with a box for the next question. A pill above the message box also follows the answer, and it is how the iOS and Android apps and narrow windows show it: the pill reports the answer's progress, and a tap opens the thread, with its own question box, in a popover or bottom sheet. `/btw` on its own brings the latest side question back, and the Command Center item Side questions (/btw) opens the panel.
@@ -37,7 +39,7 @@ Update it later with `paseo plugin update better-btw`. Plugins are trusted code:
 
 Requires Paseo 0.11.2 or later and the Claude Code CLI (`claude`) installed and signed in on the daemon host. Side questions run through that CLI whichever agent you ask about.
 
-On Paseo 0.13 or later the plugin shows its text in the app's language, English or Simplified Chinese; earlier versions show English.
+On Paseo 0.13 or later the plugin shows its text in the app's language, English, Korean or Simplified Chinese; earlier versions show English.
 
 ## Settings
 

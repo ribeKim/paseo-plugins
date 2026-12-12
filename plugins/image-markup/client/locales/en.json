@@ -34,12 +34,17 @@
   "textPlaceholder": "Type, then Enter",
   "settings": {
     "viewer": "Image viewer",
-    "directAnnotate": "Annotate images directly"
+    "directAnnotate": "Annotate images directly",
+    "title": "Image markup"
   },
   "errors": {
     "noImage": "No image to annotate here.",
     "loadFailed": "Could not open this image: {{error}}",
     "noComposer": "No message box to add the image to here. Copy or download it instead.",
-    "pasteRejected": "The message box did not take the image. Check that the host is connected and dictation is off, then try again."
+    "pasteRejected": "The message box did not take the image. Check that the host is connected and dictation is off, then try again.",
+    "canvasUnavailable": "Canvas is unavailable",
+    "pngFailed": "PNG export failed",
+    "imageNotLoaded": "the image did not load",
+    "emptyImage": "the image is empty"
   }
 }

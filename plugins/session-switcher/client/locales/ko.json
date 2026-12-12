@@ -1,0 +1,28 @@
+{
+  "switchSession": "세션 전환",
+  "settings": {
+    "title": "세션 전환기",
+    "shortcut": "단축키",
+    "style": "표시 방식",
+    "styles": {
+      "list": "목록",
+      "wheel": "회전판",
+      "focus": "중앙 강조 카드",
+      "depth": "입체 카드"
+    },
+    "order": "정렬 기준",
+    "orders": {
+      "lastViewed": "최근에 본 순",
+      "lastActivity": "최근 활동순"
+    },
+    "maxSessions": "표시할 세션 수"
+  },
+  "status": {
+    "needs_input": "입력 필요",
+    "failed": "실패",
+    "attention": "검토 대기",
+    "running": "작업 중",
+    "done": "완료"
+  },
+  "newAgent": "새 에이전트"
+}

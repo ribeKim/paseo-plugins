@@ -3,6 +3,8 @@ OVERVIEW.md, so change both together. -->
 
 # Session switcher for Paseo
 
+[한국어 사용 안내](OVERVIEW.ko.md)
+
 > **Deprecated.** Paseo 0.20 and later has its own switcher ([getpaseo/paseo#12116](https://github.com/getpaseo/paseo/pull/12116)), so this plugin will not be developed further.
 
 A [Paseo](https://paseo.sh) plugin. Session switcher brings Cmd+Tab to agent sessions. Hold **Option** and press **Tab** to go back to the session you were just looking at; keep holding Option and press Tab again to reach older ones, then let go to open the one selected. In the Windows and Linux desktop app the shortcut is **Ctrl+Tab**.
@@ -36,7 +38,7 @@ Update it later with `paseo plugin update session-switcher`. Plugins are trusted
 
 ## Requirements
 
-Requires Paseo 0.15 or later, in the web app or the desktop app. Text follows the app's language, English or Simplified Chinese.
+Requires Paseo 0.15 or later, in the web app or the desktop app. Text follows the app's language, English, Korean or Simplified Chinese.
 
 ## What it reads and sends
 

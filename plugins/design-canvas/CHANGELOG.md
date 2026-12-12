@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Added
+
+- Added Korean menus, editing tools, comments and help on the design canvas.
+
+### Fixed
+
+- Fixed Enter ending text edits while composing Korean characters.
+
 ## [0.5.0] - 2026-11-30
 
 ### Added

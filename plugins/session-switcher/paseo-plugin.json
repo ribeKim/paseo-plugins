@@ -5,6 +5,10 @@
   "translations": {
     "zh-CN": {
       "description": "像 Cmd+Tab 一样，用 Option+Tab（Windows 和 Linux 桌面版用 Ctrl+Tab）在最近看过的 agent 会话之间切换。"
+    },
+    "ko": {
+      "name": "세션 전환기",
+      "description": "Option+Tab으로 최근에 본 에이전트 세션을 전환하세요. Windows와 Linux 데스크톱 앱에서는 Ctrl+Tab을 사용합니다."
     }
   },
   "requirements": {

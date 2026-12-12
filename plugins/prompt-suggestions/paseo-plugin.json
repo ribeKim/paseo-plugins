@@ -6,6 +6,10 @@
     "zh-CN": {
       "name": "提示词建议",
       "description": "每轮结束后用 Claude Code CLI 预测你的下一条消息，按 Tab 即可采用。"
+    },
+    "ko": {
+      "name": "프롬프트 추천",
+      "description": "에이전트의 응답이 끝날 때마다 Claude Code CLI로 다음 메시지를 추천합니다. Tab 키로 입력할 수 있습니다."
     }
   },
   "media": [

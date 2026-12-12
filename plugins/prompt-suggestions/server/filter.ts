@@ -20,17 +20,25 @@ const SHORT_REPLIES = new Set([
   "继续",
   "提交",
   "推送",
+  "네",
+  "응",
+  "계속",
+  "계속해",
+  "진행해",
+  "커밋해",
+  "푸시해",
 ]);
 
 const SENTENCE_BREAK = /[.!?]\s+\S|[。！？]\s*\S/g;
 const WRAPPING_TAG = /^<([a-z_-]+)>([\s\S]*)<\/\1>$/i;
 const LEADING_LABEL =
-  /^(suggestion|suggested (message|prompt|reply)|next message|reply|response|answer|建议|下一句|回复)\s*[:：]\s*/i;
+  /^(suggestion|suggested (message|prompt|reply)|next message|reply|response|answer|建议|下一句|回复|추천(?: 메시지| 프롬프트)?|제안|다음 메시지|답변)\s*[:：]\s*/i;
 const WRAPPING_QUOTES = /^(["'`“”‘’「」『』])([\s\S]*)\1$|^“([\s\S]*)”$|^「([\s\S]*)」$/;
 
 const REJECTIONS: ReadonlyArray<readonly [string, (text: string, lower: string) => boolean]> = [
   ["no-suggestion", (_, lower) => /^(none|nothing|n\/a|no suggestion|no reply|silence)\b/.test(lower)],
   ["no-suggestion", (text) => /^(无|没有|不需要|暂无)/.test(text)],
+  ["no-suggestion", (text) => /^(추천|제안)(할 메시지)?[이가]?\s*(없음|없습니다)[.!]?$/.test(text)],
   ["multi-line", (text) => /\n/.test(text)],
   ["formatting", (text) => /\*|^[-•#]\s/.test(text)],
   ["too-long", (text) => text.length > MAX_CHARS],
@@ -40,6 +48,7 @@ const REJECTIONS: ReadonlyArray<readonly [string, (text: string, lower: string) 
   ["agent-voice", (_, lower) => /^(i'll|i will|let me|here's|here is|i can|i've)\b/.test(lower)],
   ["agent-voice", (_, lower) => /^(sure|ok|okay)[,!]\s+i\b/.test(lower)],
   ["agent-voice", (text) => /^(我来|我会|我将|好的，我|下面我)/.test(text)],
+  ["agent-voice", (text) => /(하겠습니다|해 보겠습니다|할게요|해 드릴게요)[.!]?$/.test(text)],
   [
     "evaluative",
     (_, lower) =>

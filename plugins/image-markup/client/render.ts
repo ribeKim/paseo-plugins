@@ -161,18 +161,19 @@ export async function exportPng(
   image: CanvasImageSource,
   size: Size,
   scene: Scene,
+  t: (key: "errors.canvasUnavailable" | "errors.pngFailed") => string,
   make: MakeCanvas = makeCanvas,
 ): Promise<Blob> {
   const full = make(size.width, size.height);
   const fullCtx = full.getContext("2d");
-  if (!fullCtx) throw new Error("Canvas is unavailable");
+  if (!fullCtx) throw new Error(t("errors.canvasUnavailable"));
   renderScene(fullCtx, image, size, scene.shapes, make);
   const crop = outputRect(scene, size);
   const out = make(crop.width, crop.height);
   const outCtx = out.getContext("2d");
-  if (!outCtx) throw new Error("Canvas is unavailable");
+  if (!outCtx) throw new Error(t("errors.canvasUnavailable"));
   outCtx.drawImage(full, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height);
   return new Promise((resolve, reject) => {
-    out.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("PNG export failed"))), "image/png");
+    out.toBlob((blob) => (blob ? resolve(blob) : reject(new Error(t("errors.pngFailed")))), "image/png");
   });
 }

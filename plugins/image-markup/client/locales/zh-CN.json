@@ -34,12 +34,17 @@
   "textPlaceholder": "输入文字，回车完成",
   "settings": {
     "viewer": "图片查看器",
-    "directAnnotate": "直接标注图片"
+    "directAnnotate": "直接标注图片",
+    "title": "图片标注"
   },
   "errors": {
     "noImage": "这里没有可标注的图片。",
     "loadFailed": "无法打开这张图片：{{error}}",
     "noComposer": "这里没有可以添加图片的消息框，可以复制或下载。",
-    "pasteRejected": "消息框没有接收这张图片。请确认主机已连接、听写已关闭，然后重试。"
+    "pasteRejected": "消息框没有接收这张图片。请确认主机已连接、听写已关闭，然后重试。",
+    "canvasUnavailable": "画布不可用。",
+    "pngFailed": "无法导出 PNG。",
+    "imageNotLoaded": "图片加载失败。",
+    "emptyImage": "图片为空。"
   }
 }

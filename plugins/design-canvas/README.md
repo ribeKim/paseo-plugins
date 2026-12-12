@@ -3,6 +3,8 @@ OVERVIEW.md, so change both together. -->
 
 # Design canvas for Paseo
 
+[한국어 사용 안내](OVERVIEW.ko.md)
+
 A [Paseo](https://paseo.sh) plugin where humans and agents design together.
 Your agent draws designs as HTML artboards. You look at them side by side, move elements, fix text, tune values and point at what should change, and the agent revises. The designs are files in your workspace, so the agent that drew them can build them too.
 
@@ -46,7 +48,7 @@ Update it later with `paseo plugin update design-canvas`. Plugins are trusted co
 
 ## Requirements
 
-Paseo 0.14 or later, daemon and app. The canvas runs in the desktop and web apps; the phone apps show a notice.
+Paseo 0.14 or later, daemon and app. The canvas runs in the desktop and web apps; the phone apps show a notice. The canvas follows the app’s language and supports English, Korean and Simplified Chinese.
 
 Agents get the design tools (`design_create`, `design_list`, `design_read`, `design_resolve_comments`, `design_set_tweaks`) through Paseo's own agent tools, which Paseo 0.15 turns off by default. Turn them on with:
 

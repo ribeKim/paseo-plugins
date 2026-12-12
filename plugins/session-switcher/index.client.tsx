@@ -11,7 +11,12 @@ export default function contribute(client: PluginClientContext) {
 
   const text = (key: TextKey) => textNow(client, key);
   const feed = watchAgents(client.paseo, () => {});
-  const { switcher, release } = joinSwitcher(window, feed, text);
+  const { switcher, release } = joinSwitcher(window, feed, {
+    text,
+    get locale() {
+      return client.i18n.locale;
+    },
+  });
   const removers = [
     client.addSettingsScreen({
       id: "session-switcher",
@@ -23,7 +28,7 @@ export default function contribute(client: PluginClientContext) {
       id: "switch-session",
       title: label("switchSession"),
       icon: "Layers",
-      keywords: ["session", "agent", "switch", "recent", "tab"],
+      keywords: ["session", "agent", "switch", "recent", "tab", "세션", "전환", "최근", "에이전트"],
       context: "global",
       onSelect() {
         // Let the Command Center close and hand focus back first.

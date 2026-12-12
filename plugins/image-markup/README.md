@@ -3,6 +3,8 @@ OVERVIEW.md, so change both together. -->
 
 # Image markup for Paseo
 
+[한국어 사용 안내](OVERVIEW.ko.md)
+
 A [Paseo](https://paseo.sh) plugin to annotate chat images. Image markup lets you mark up a screenshot before you send it to an agent, without leaving Paseo: draw on it, point at things, hide secrets, crop it, and the result lands in your message box.
 
 Paste or attach an image, click its thumbnail in the message box to open it, and press **Annotate** just below the image. The same button appears on images in sent messages and in the agent's replies.
@@ -42,7 +44,7 @@ Update it later with `paseo plugin update image-markup`. Plugins are trusted cod
 
 ## Requirements
 
-Requires Paseo 0.12 or later, in the web app or the desktop app. On Paseo 0.13 or later the plugin shows its text in the app's language, English or Simplified Chinese; earlier versions show English.
+Requires Paseo 0.12 or later, in the web app or the desktop app. On Paseo 0.13 or later the plugin shows its text in the app's language, English, Korean or Simplified Chinese; earlier versions show English.
 
 ## What it reads and sends
 

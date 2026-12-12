@@ -224,7 +224,11 @@ export function watchLightboxes(options: LightboxWatcherOptions): () => void {
  * Loads an image so the editor can read its pixels. Fetching it into a blob keeps the canvas
  * untainted for `blob:`, `data:` and same-origin URLs; a cross-origin image needs CORS.
  */
-export async function loadImage(doc: Document, url: string): Promise<{ image: CanvasImageSource; width: number; height: number }> {
+export async function loadImage(
+  doc: Document,
+  url: string,
+  t: (key: "errors.imageNotLoaded" | "errors.emptyImage") => string,
+): Promise<{ image: CanvasImageSource; width: number; height: number }> {
   const view = doc.defaultView!;
   let source = url;
   let revoke: string | null = null;
@@ -242,10 +246,10 @@ export async function loadImage(doc: Document, url: string): Promise<{ image: Ca
     if (!revoke && !/^(data|blob):/.test(url)) image.crossOrigin = "anonymous";
     await new Promise<void>((resolve, reject) => {
       image.onload = () => resolve();
-      image.onerror = () => reject(new Error("the image did not load"));
+      image.onerror = () => reject(new Error(t("errors.imageNotLoaded")));
       image.src = source;
     });
-    if (!image.naturalWidth || !image.naturalHeight) throw new Error("the image is empty");
+    if (!image.naturalWidth || !image.naturalHeight) throw new Error(t("errors.emptyImage"));
     return { image, width: image.naturalWidth, height: image.naturalHeight };
   } finally {
     // The decoded image stays usable after its blob URL is revoked.

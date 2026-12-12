@@ -1,6 +1,7 @@
 import * as sdk from "@getpaseo/plugin/client";
 import type { PluginMessage, PluginText, PluginTranslations } from "@getpaseo/plugin/client";
 import en from "./locales/en.json";
+import ko from "./locales/ko.json";
 import zhCN from "./locales/zh-CN.json";
 
 type Resource = typeof en;
@@ -14,7 +15,7 @@ type Translate = (key: TextKey, values?: Values) => string;
  */
 const messages: PluginTranslations<Resource> | null =
   typeof sdk.defineTranslations === "function"
-    ? sdk.defineTranslations({ resources: { en, "zh-CN": zhCN } })
+    ? sdk.defineTranslations({ resources: { en, ko, "zh-CN": zhCN } })
     : null;
 
 /** A label Paseo renders, such as a screen title. It follows the app's language as that changes. */

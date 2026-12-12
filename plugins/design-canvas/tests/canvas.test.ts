@@ -531,6 +531,19 @@ describe("design menu", () => {
     expect(api.importDesign).not.toHaveBeenCalled();
   });
 
+  test("keeps a Korean name editable when Enter confirms an IME composition", async () => {
+    const { api, host, menu } = await openMenu();
+    pickFromMore(host, menu, 0);
+    const field = menu.querySelector<HTMLInputElement>(".dc-menu-field")!;
+    field.value = "가격표";
+    field.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, isComposing: true }));
+    expect(menu.querySelector(".dc-menu-field")).toBe(field);
+    expect(api.renameDesign).not.toHaveBeenCalled();
+    field.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    await settle();
+    expect(api.renameDesign).toHaveBeenCalledWith("pricing", "가격표");
+  });
+
   test("renames in the row: Enter keeps the name, Escape puts it back", async () => {
     const { api, host, menu } = await openMenu();
     pickFromMore(host, menu, 0);

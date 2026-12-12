@@ -37,7 +37,7 @@ export function installImageMarkup(doc: Document, t: Translate): () => void {
     editor?.close();
     let loaded: Awaited<ReturnType<typeof loadImage>>;
     try {
-      loaded = await loadImage(doc, source.url);
+      loaded = await loadImage(doc, source.url, t);
     } catch (error) {
       showToast(doc, t("errors.loadFailed", { error: error instanceof Error ? error.message : String(error) }));
       return;

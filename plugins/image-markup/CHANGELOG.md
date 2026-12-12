@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Added
+
+- Added Korean labels, settings and help for the image editor.
+
+### Fixed
+
+- Fixed Enter ending text edits while composing Korean characters.
+
 ## [0.3.1] - 2026-12-03
 
 ### Fixed

@@ -112,5 +112,6 @@
   "propRadius": "圆角",
   "propOpacity": "不透明度",
   "propDisplay": "显示",
-  "panel": "面板"
+  "panel": "面板",
+  "hidden": "已隐藏"
 }

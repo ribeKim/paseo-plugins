@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import en from "../client/locales/en.json";
+import ko from "../client/locales/ko.json";
 import zhCN from "../client/locales/zh-CN.json";
 
 type Resource = { readonly [key: string]: string | Resource };
@@ -30,12 +31,12 @@ describe("translations", () => {
     expect(textNow(client, "usage")).toBe("用法：/btw <你的问题>");
   });
 
-  test("Chinese covers every English text with the same placeholders", () => {
+  test.each([["ko", ko], ["zh-CN", zhCN]] as const)("%s covers every English key and placeholder", (_, resource) => {
     const english = leaves(en);
-    const chinese = leaves(zhCN);
-    expect([...chinese.keys()].sort()).toEqual([...english.keys()].sort());
+    const translated = leaves(resource);
+    expect([...translated.keys()].sort()).toEqual([...english.keys()].sort());
     for (const [key, text] of english) {
-      expect(placeholders(chinese.get(key)!), key).toEqual(placeholders(text));
+      expect(placeholders(translated.get(key)!), key).toEqual(placeholders(text));
     }
   });
 

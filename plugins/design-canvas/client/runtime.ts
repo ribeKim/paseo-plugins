@@ -10,7 +10,7 @@ import { COMMENT_CURSOR } from "./cursors";
  * shows which elements a tweak drives, forwards zoom and pan gestures, and reports the page height.
  * It only ever talks to its parent window.
  */
-export const RUNTIME_SOURCE = String.raw`(function () {
+const runtimeSource = (hiddenLabel: string) => String.raw`(function () {
   "use strict";
   var MARK = ${JSON.stringify(PROTOCOL_MARK)};
   var COMMENT_CURSOR = ${JSON.stringify(COMMENT_CURSOR)};
@@ -570,7 +570,7 @@ export const RUNTIME_SOURCE = String.raw`(function () {
         var tag = document.createElement("span");
         tag.className = "tag";
         var props = use.props[i];
-        tag.textContent = (props.length > 2 ? props.slice(0, 2).join(" · ") + " +" + (props.length - 2) : props.join(" · ")) + (m.hidden ? " (hidden)" : "");
+        tag.textContent = (props.length > 2 ? props.slice(0, 2).join(" · ") + " +" + (props.length - 2) : props.join(" · ")) + (m.hidden ? " (" + ${JSON.stringify(hiddenLabel)} + ")" : "");
         tag.style.transform = "scale(" + scale + ")";
         box.appendChild(tag);
       }
@@ -983,6 +983,7 @@ export const RUNTIME_SOURCE = String.raw`(function () {
     // Editing text: Enter keeps it, Escape puts it back, everything else is typing.
     if (editing) {
       event.stopPropagation();
+      if (event.isComposing) return;
       if (key === "Enter" || key === "Escape") {
         event.preventDefault();
         endEdit(key === "Enter");
@@ -1050,6 +1051,8 @@ export const RUNTIME_SOURCE = String.raw`(function () {
   else start();
 })();`;
 
+export const RUNTIME_SOURCE = runtimeSource("hidden");
+
 /**
  * Blocks loading from the network: designs may use inline and data: resources only. It does not stop
  * a page from navigating itself, and markup before <head> runs before it; the overviews say so.
@@ -1071,8 +1074,9 @@ function escapeScript(code: string): string {
 }
 
 /** The artboard document: the CSP first, then the runtime, then the design's own page. */
-export function buildSrcdoc(html: string): string {
-  const head = `<meta http-equiv="Content-Security-Policy" content="${DESIGN_CSP}"><script>${escapeScript(RUNTIME_SOURCE)}</script>`;
+export function buildSrcdoc(html: string, hiddenLabel?: string): string {
+  const script = hiddenLabel ? runtimeSource(hiddenLabel) : RUNTIME_SOURCE;
+  const head = `<meta http-equiv="Content-Security-Policy" content="${DESIGN_CSP}"><script>${escapeScript(script)}</script>`;
   const headTag = /<head\b[^>]*>/i.exec(html);
   if (headTag) {
     const at = headTag.index + headTag[0].length;

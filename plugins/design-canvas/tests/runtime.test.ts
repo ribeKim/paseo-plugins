@@ -9,6 +9,13 @@ describe("runtime", () => {
     expect(RUNTIME_SOURCE).toContain(JSON.stringify(PROTOCOL_MARK));
   });
 
+  test("includes the translated hidden label in the artboard script", () => {
+    const doc = buildSrcdoc("<p>예시</p>", "숨김");
+    const script = doc.split("<script>")[1]!.split("</script>")[0]!;
+    expect(script).toContain("숨김");
+    expect(() => new Function(script)).not.toThrow();
+  });
+
   test("goes first in the head, after the CSP", () => {
     const doc = buildSrcdoc('<!doctype html><html lang="en"><head><title>x</title></head><body></body></html>');
     const csp = doc.indexOf("Content-Security-Policy");

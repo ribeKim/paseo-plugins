@@ -262,8 +262,8 @@ function Home({ theme, layout, navigation, client }: PluginScreenProps & { clien
               accessibilityLabel={t("briefPlaceholder")}
               style={styles.brief}
               onKeyPress={(event) => {
-                const key = event.nativeEvent as { key: string; metaKey?: boolean; ctrlKey?: boolean };
-                if (key.key === "Enter" && (key.metaKey || key.ctrlKey)) create();
+                const key = event.nativeEvent as { key: string; metaKey?: boolean; ctrlKey?: boolean; isComposing?: boolean };
+                if (!key.isComposing && key.key === "Enter" && (key.metaKey || key.ctrlKey)) create();
               }}
             />
             <View style={styles.composerBar}>

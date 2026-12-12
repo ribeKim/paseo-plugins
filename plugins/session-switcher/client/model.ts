@@ -233,8 +233,16 @@ export function statusBucket(agent: {
 }
 
 /** A compact "time ago", as the sidebar shows it: now, 5m, 3h, 2d, then a date (Jan 15). */
-export function compactAgo(at: number, now: number): string {
+export function compactAgo(at: number, now: number, locale = "en"): string {
   const minutes = Math.floor((now - at) / 60_000);
+  if (/^ko(-|$)/i.test(locale)) {
+    if (minutes >= 7 * 24 * 60) return new Date(at).toLocaleDateString(locale, { month: "long", day: "numeric" });
+    if (minutes < 1) return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(0, "second");
+    const format = new Intl.RelativeTimeFormat(locale, { style: "short" });
+    if (minutes < 60) return format.format(-minutes, "minute");
+    if (minutes < 1440) return format.format(-Math.floor(minutes / 60), "hour");
+    return format.format(-Math.floor(minutes / 1440), "day");
+  }
   if (minutes < 1) return "now";
   if (minutes < 60) return `${minutes}m`;
   const hours = Math.floor(minutes / 60);

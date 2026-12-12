@@ -1,5 +1,9 @@
 # Paseo plugins
 
+**한국어 사용 안내**
+
+[별도 질문 (/btw)](plugins/better-btw/OVERVIEW.ko.md) · [디자인 캔버스](plugins/design-canvas/OVERVIEW.ko.md) · [이미지 주석](plugins/image-markup/OVERVIEW.ko.md) · [프롬프트 추천](plugins/prompt-suggestions/OVERVIEW.ko.md) · [세션 전환기](plugins/session-switcher/OVERVIEW.ko.md)
+
 Plugins for [Paseo](https://paseo.sh), one per directory under `plugins/`.
 
 | Plugin | What it does | Downloads |

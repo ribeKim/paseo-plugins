@@ -1,0 +1,31 @@
+{
+  "settingsScreen": "설정",
+  "card": {
+    "send": "보내기",
+    "sending": "보내는 중…",
+    "copy": "복사",
+    "sendLabel": "추천 메시지 보내기: {{text}}",
+    "copyLabel": "추천 메시지 복사",
+    "copiedLabel": "추천 메시지 복사됨",
+    "copiedAnnouncement": "추천 메시지를 복사했습니다.",
+    "sendFailed": "추천 메시지를 보내지 못했습니다. {{error}}",
+    "copyFailed": "추천 메시지를 복사하지 못했습니다. {{error}}"
+  },
+  "settings": {
+    "section": "프롬프트 추천",
+    "loading": "설정을 불러오는 중…",
+    "tryAgain": "다시 시도",
+    "reload": "새로고침",
+    "restoreDefaults": "기본 설정 복원",
+    "reset": "초기화",
+    "suggestFor": "추천 대상",
+    "suggestForHint": "메시지를 추천할 때마다 최근 대화가 Anthropic에 전송됩니다. 다른 에이전트와 나눈 대화를 전송하지 않으려면 ‘Claude 에이전트만’을 선택하세요.",
+    "allAgents": "모든 에이전트",
+    "claudeOnly": "Claude 에이전트만",
+    "model": "모델",
+    "modelHint": "각 모델 계열의 최신 버전을 사용합니다. Haiku가 가장 빠르며, 큰 모델일수록 추천에 시간이 더 걸리고 Claude 사용량도 늘어납니다.",
+    "latestHaiku": "최신 Haiku",
+    "latestSonnet": "최신 Sonnet",
+    "latestOpus": "최신 Opus"
+  }
+}

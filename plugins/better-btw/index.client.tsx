@@ -65,7 +65,7 @@ export default function contribute(client: PluginClientContext) {
     id: "side-questions",
     title: label("commandCenterTitle"),
     icon: SIDE_QUESTION_ICON,
-    keywords: ["btw", "side question", "ask"],
+    keywords: ["btw", "side question", "ask", "별도 질문", "질문"],
     context: "agent",
     onSelect({ openPanel, workspace, agent }) {
       if (openBesideChat(openPanel)) {

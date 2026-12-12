@@ -112,5 +112,6 @@
   "propRadius": "Radius",
   "propOpacity": "Opacity",
   "propDisplay": "Display",
-  "panel": "Panel"
+  "panel": "Panel",
+  "hidden": "hidden"
 }

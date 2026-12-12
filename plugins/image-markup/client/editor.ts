@@ -215,7 +215,7 @@ export function openEditor(options: EditorOptions): EditorHandle {
   canvas.height = size.height;
   canvas.dataset.testid = "image-markup-canvas";
   const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Canvas is unavailable");
+  if (!ctx) throw new Error(t("errors.canvasUnavailable"));
   stage.append(canvas);
 
   const status = el("div", "pim-status");
@@ -414,6 +414,7 @@ export function openEditor(options: EditorOptions): EditorHandle {
     input.addEventListener("input", () => textEdit && placeTextInput(textEdit));
     input.addEventListener("keydown", (event) => {
       event.stopPropagation();
+      if (event.isComposing) return;
       if (event.key === "Escape") {
         event.preventDefault();
         cancelText();
@@ -485,7 +486,7 @@ export function openEditor(options: EditorOptions): EditorHandle {
 
   async function render(): Promise<Blob> {
     commitText();
-    return exportPng(image, size, history.scene);
+    return exportPng(image, size, history.scene, t);
   }
 
   async function run(action: () => Promise<void>): Promise<void> {

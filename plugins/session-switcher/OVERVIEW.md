@@ -19,7 +19,7 @@ Settings → Plugins → Session switcher has:
 
 ## Setup
 
-Requires Paseo 0.15 or later, in the web app or the desktop app. Text follows the app's language, English or Simplified Chinese.
+Requires Paseo 0.15 or later, in the web app or the desktop app. Text follows the app's language, English, Korean or Simplified Chinese.
 
 ## What it reads and sends
 

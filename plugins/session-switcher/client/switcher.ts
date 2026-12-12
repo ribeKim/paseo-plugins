@@ -23,14 +23,17 @@ const SHOW_DELAY_MS = 150;
 /** How often the session on screen is read. */
 const TRACK_MS = 300;
 /** Bumped when the shared switcher's shape changes, so a reloaded plugin replaces an old one. */
-const VERSION = 1;
+const VERSION = 2;
 const GLOBAL_KEY = "__paseoSessionSwitcher";
 
-export type Text = (key: TextKey) => string;
+interface Language {
+  text(key: TextKey): string;
+  readonly locale: string;
+}
 
 interface HostEntry {
   feed: AgentFeed;
-  text: Text;
+  language: Language;
   /** The host's server ID, learned from the page: plugin code is not told which host it runs for. */
   serverId: string | null;
 }
@@ -41,7 +44,7 @@ export interface Switcher {
   /** Opens the switcher from a menu: it stays open until a choice or Escape. */
   openSticky(): void;
   /** Adds a host's agents; returns its removal. */
-  addHost(feed: AgentFeed, text: Text): () => void;
+  addHost(feed: AgentFeed, language: Language): () => void;
 }
 
 interface Shared extends Switcher {
@@ -54,7 +57,7 @@ interface Shared extends Switcher {
  * Paseo runs a plugin's client once per connected host, but the page has one keyboard and one
  * switcher, so every run shares one switcher kept on the window. The last run to stop removes it.
  */
-export function joinSwitcher(win: Window & typeof globalThis, feed: AgentFeed, text: Text): {
+export function joinSwitcher(win: Window & typeof globalThis, feed: AgentFeed, language: Language): {
   switcher: Switcher;
   release: () => void;
 } {
@@ -70,7 +73,7 @@ export function joinSwitcher(win: Window & typeof globalThis, feed: AgentFeed, t
   shared ??= createSwitcher(win);
   store[GLOBAL_KEY] = shared;
   const owner = shared;
-  const remove = owner.addHost(feed, text);
+  const remove = owner.addHost(feed, language);
   return {
     switcher: owner,
     release() {
@@ -129,7 +132,7 @@ export function createSwitcher(win: Window & typeof globalThis): Shared {
   });
 
   function text(key: TextKey): string {
-    for (const host of hosts) return host.text(key);
+    for (const host of hosts) return host.language.text(key);
     return key;
   }
 
@@ -183,6 +186,7 @@ export function createSwitcher(win: Window & typeof globalThis): Shared {
 
   function rows(sessions: readonly { serverId: string; agentId: string; at: number | null }[]): Row[] {
     const known = agents();
+    const locale = hosts.values().next().value?.language.locale;
     const now = Date.now();
     return sessions.map((entry) => {
       const found = known.get(sessionKey(entry))?.info;
@@ -193,7 +197,7 @@ export function createSwitcher(win: Window & typeof globalThis): Shared {
         subtitle: found ? found.workspaceName || found.projectName || basename(found.cwd) : "",
         status: found?.status ?? null,
         statusLabel: found ? text(`status.${found.status}` as TextKey) : null,
-        ago: entry.at === null ? null : compactAgo(entry.at, now),
+        ago: entry.at === null ? null : compactAgo(entry.at, now, locale),
         icon: found ? page.projectIcon(entry.serverId, found.cwd) : null,
         letter: project.charAt(0).toUpperCase(),
       };
@@ -333,8 +337,8 @@ export function createSwitcher(win: Window & typeof globalThis): Shared {
       if (state.status === "open") return;
       step(1, "sticky");
     },
-    addHost(feed, hostText) {
-      const host: HostEntry = { feed, text: hostText, serverId: null };
+    addHost(feed, language) {
+      const host: HostEntry = { feed, language, serverId: null };
       hosts.add(host);
       return () => {
         hosts.delete(host);

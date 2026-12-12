@@ -5,6 +5,10 @@
   "translations": {
     "zh-CN": {
       "description": "人和 agent 一起做设计的地方。"
+    },
+    "ko": {
+      "name": "디자인 캔버스",
+      "description": "에이전트와 함께 디자인을 만들고 화면에서 직접 수정하거나 댓글을 남기세요."
     }
   },
   "icon": "assets/icon.png",

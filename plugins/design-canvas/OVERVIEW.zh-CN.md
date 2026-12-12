@@ -18,7 +18,7 @@
 
 ## 要求
 
-Paseo 0.14 或更高版本，daemon 和 app 都要。画布在桌面版和 Web 版里运行，手机 app 只显示一条提示。
+Paseo 0.14 或更高版本，daemon 和 app 都要。画布在桌面版和 Web 版里运行，手机 app 只显示一条提示。画布跟随应用语言显示英文、韩文或简体中文。
 
 agent 的设计工具（`design_create`、`design_list`、`design_read`、`design_resolve_comments`、`design_set_tweaks`）是通过 Paseo 自带的 agent 工具提供的，而 Paseo 0.15 默认关闭了这项功能。用下面的命令打开：
 
