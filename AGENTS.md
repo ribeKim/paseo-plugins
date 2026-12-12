@@ -19,8 +19,8 @@ Each plugin keeps its own `plugins/<id>/CHANGELOG.md`, written to [Keep a Change
 - Keep link definitions at the bottom of the file, using the plugin's tags (`<id>-v<version>`):
 
   ```markdown
-  [Unreleased]: https://github.com/961853266hyt/paseo-plugins/compare/design-canvas-v0.4.1...HEAD
-  [0.4.1]: https://github.com/961853266hyt/paseo-plugins/compare/design-canvas-v0.4.0...design-canvas-v0.4.1
+  [Unreleased]: https://github.com/961853266hyt/paseo-plugins/compare/prompt-suggestions-v0.3.0...HEAD
+  [0.3.0]: https://github.com/961853266hyt/paseo-plugins/compare/prompt-suggestions-v0.2.4...prompt-suggestions-v0.3.0
   ```
 
 Entries written before this rule keep their old format; don't rewrite them unless asked.

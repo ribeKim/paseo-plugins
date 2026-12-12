@@ -2,7 +2,7 @@
 
 **한국어 사용 안내**
 
-[작업 모드](plugins/work-modes/OVERVIEW.ko.md) · [별도 질문 (/btw)](plugins/better-btw/OVERVIEW.ko.md) · [디자인 캔버스](plugins/design-canvas/OVERVIEW.ko.md) · [이미지 주석](plugins/image-markup/OVERVIEW.ko.md) · [프롬프트 추천](plugins/prompt-suggestions/OVERVIEW.ko.md) · [세션 전환기](plugins/session-switcher/OVERVIEW.ko.md)
+[작업 모드](plugins/work-modes/OVERVIEW.ko.md) · [프롬프트 추천](plugins/prompt-suggestions/OVERVIEW.ko.md)
 
 Plugins for [Paseo](https://paseo.sh), one per directory under `plugins/`.
 
@@ -10,30 +10,20 @@ Plugins for [Paseo](https://paseo.sh), one per directory under `plugins/`.
 | --- | --- | --- |
 | [Work modes](plugins/work-modes) | Select Plan, Debug, Multitask or Ask in the composer. Supports native Codex Plan and custom instructions. Paseo 0.21.1 or later. | Local |
 | [Prompt suggestions](plugins/prompt-suggestions) | Predicts your next prompt after each agent turn. Tab accepts it on web and desktop; phones get a tap-to-send card. Needs the Claude Code CLI on the daemon host. | [![npm downloads](https://img.shields.io/npm/dt/paseo-prompt-suggestions)](https://www.npmjs.com/package/paseo-prompt-suggestions) |
-| [Better btw](plugins/better-btw) | Claude Code's `/btw`: ask about an agent's conversation without interrupting it; the answer never enters its history. Needs the Claude Code CLI on the daemon host. | [![npm downloads](https://img.shields.io/npm/dt/paseo-better-btw)](https://www.npmjs.com/package/paseo-better-btw) |
-| [Image markup](plugins/image-markup) | Annotate a chat image with pen, arrows, boxes, text, blur and crop, then add it to your message. Web and desktop app. | [![npm downloads](https://img.shields.io/npm/dt/paseo-image-markup)](https://www.npmjs.com/package/paseo-image-markup) |
-| [Design canvas](plugins/design-canvas) | Where humans and agents design together. Web and desktop app, Paseo 0.14 or later. | [![npm downloads](https://img.shields.io/npm/dt/paseo-design-canvas)](https://www.npmjs.com/package/paseo-design-canvas) |
-| [Session switcher](plugins/session-switcher) | **Deprecated:** Paseo 0.20 has its own switcher ([getpaseo/paseo#12116](https://github.com/getpaseo/paseo/pull/12116)). Option+Tab (Ctrl+Tab in the Windows and Linux desktop app) switches between recently viewed agent sessions, like Cmd+Tab. Web and desktop app, Paseo 0.15 or later. |  |
 
 ## Install
 
-Install a plugin from the [plugin registry](https://paseo.sh/plugins) by its directory name. For
-example, to install Design canvas:
+For Work modes, follow the [local installation guide](plugins/work-modes/README.md#local-install).
+
+Install Prompt suggestions from the [plugin registry](https://paseo.sh/plugins) with
 
 ```bash
-paseo plugin add 961853266hyt/design-canvas
+paseo plugin add 961853266hyt/prompt-suggestions
 ```
 
-The registry installs the reviewed version. To get a release as soon as it is published, install
-from npm instead, e.g. `paseo plugin install npm:paseo-design-canvas`.
-
-Session switcher is deprecated and not on the registry or npm. Install it from this repository:
-
-```bash
-paseo plugin install git:961853266hyt/paseo-plugins:plugins/session-switcher
-```
-
-Update with `paseo plugin update <id>`, e.g. `paseo plugin update design-canvas`.
+The registry installs the reviewed version. To get a release as soon as it is published, run
+`paseo plugin install npm:paseo-prompt-suggestions`. Update it later with
+`paseo plugin update prompt-suggestions`.
 
 Plugins are trusted code: server code runs on the daemon host and client code runs inside the
 Paseo app. Each plugin's README says what it reads, sends and needs.
