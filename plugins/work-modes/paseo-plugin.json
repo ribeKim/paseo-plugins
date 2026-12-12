@@ -1,0 +1,14 @@
+{
+  "id": "work-modes",
+  "name": "Work modes",
+  "description": "Choose Plan, Debug, Multitask or Ask from the composer and customize each mode's instructions.",
+  "translations": {
+    "ko": {
+      "name": "작업 모드",
+      "description": "입력창에서 계획, 디버그, 멀티태스크, 질문을 선택하고 모드별 지침을 설정합니다."
+    }
+  },
+  "requirements": {
+    "paseo": ">=0.21.1"
+  }
+}
