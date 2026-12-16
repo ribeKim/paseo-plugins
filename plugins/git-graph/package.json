@@ -1,0 +1,41 @@
+{
+  "name": "paseo-git-graph",
+  "version": "0.1.0",
+  "description": "Explore branches, inspect diffs, stage changes and commit in a Paseo workspace.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ribeKim/paseo-plugins.git",
+    "directory": "plugins/git-graph"
+  },
+  "files": [
+    "paseo-plugin.json",
+    "tsconfig.json",
+    "OVERVIEW.md",
+    "OVERVIEW.*.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "index.client.tsx",
+    "index.server.ts",
+    "assets/",
+    "client/",
+    "shared/",
+    "server/"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.21.4",
+    "@tanstack/react-query": "^5.90.11",
+    "@types/node": "^22.12.0",
+    "@types/react": "~19.2.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4",
+    "zod": "^4.4.3"
+  }
+}
