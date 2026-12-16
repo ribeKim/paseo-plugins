@@ -5,6 +5,7 @@
 ### Added
 
 - Added Korean labels, settings and help, and support for short Korean replies such as “네” and “계속해”.
+- Added a ZIP package for installing Prompt suggestions on hosts without GitHub access.
 
 ## 0.3.0
 

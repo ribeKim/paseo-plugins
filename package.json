@@ -11,6 +11,7 @@
     "plugins/*"
   ],
   "scripts": {
+    "pack:plugins": "node scripts/pack-plugins.mjs",
     "typecheck": "npm run typecheck --workspaces",
     "test": "npm test --workspaces"
   }

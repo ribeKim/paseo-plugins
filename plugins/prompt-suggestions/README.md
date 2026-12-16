@@ -3,7 +3,7 @@ OVERVIEW.md, so change both together. -->
 
 # Prompt suggestions for Paseo
 
-[한국어 사용 안내](OVERVIEW.ko.md)
+[설치 방법](#install) · [한국어 사용 안내](OVERVIEW.ko.md)
 
 A [Paseo](https://paseo.sh) plugin that predicts the message you are likely to send next when an agent finishes a turn, and puts it one keystroke away.
 
@@ -17,19 +17,44 @@ Suggestions start from the second exchange of a conversation and only follow tur
 
 ## Install
 
-From the [Paseo plugin registry](https://paseo.sh/plugins), which installs the reviewed version:
+Paseo에서 **설정 → 플러그인 → ⋯ → 소스에서 설치**를 엽니다. **플러그인 소스**에 아래 주소를 붙여넣고 **설치**를 누르세요. 호스트에서 Claude Code CLI 로그인이 필요합니다. 기본 설정에서는 모든 에이전트의 최근 대화 일부를 Anthropic에 보내며 Claude 사용량이 차감됩니다. [추천 대상 설정](OVERVIEW.ko.md)
+
+For this fork with Korean translations, open **Settings → Plugins → ⋯ → Install from source**, paste the following into **Plugin source** and select **Install**. Read [what it sends](#what-it-sends-and-where) first. By default, predictions send recent conversation excerpts from all agents to Anthropic through Claude Code.
+
+```text
+github:ribeKim/paseo-plugins:plugins/prompt-suggestions
+```
+
+Or install on the daemon host and check that the status is `running`.
+
+```sh
+paseo plugin install github:ribeKim/paseo-plugins:plugins/prompt-suggestions
+paseo plugin ls prompt-suggestions
+```
+
+### Local install
+
+`prompt-suggestions.zip`을 받은 경우 호스트에 압축을 풀고, **플러그인 소스**에 `paseo-plugin.json`이 들어 있는 폴더의 절대 경로를 입력하세요. 설치 후에도 이 폴더를 유지하세요.
+
+If you have `prompt-suggestions.zip`, extract it on the daemon host. Paste the absolute path of the folder containing `paseo-plugin.json` into **Plugin source**. Keep that folder in place while the plugin is installed.
+
+For local development, run `paseo plugin install ./plugins/prompt-suggestions` from the repository root. Run `paseo plugin reload prompt-suggestions` after edits.
+
+### Upstream releases
+
+The [Paseo plugin registry](https://paseo.sh/plugins) installs the reviewed upstream version. The Git, local, registry and npm versions share the ID `prompt-suggestions`. Choose one source per host.
 
 ```bash
 paseo plugin add 961853266hyt/prompt-suggestions
 ```
 
-Or this npm package directly:
+You can also install the upstream npm package directly.
 
 ```bash
 paseo plugin install npm:paseo-prompt-suggestions
 ```
 
-Update it later with `paseo plugin update prompt-suggestions`. Plugins are trusted code: the server part runs on the daemon host and the client part runs inside the Paseo app.
+Update a Git, registry or npm installation with `paseo plugin update prompt-suggestions`. Plugins are trusted code. The server part runs on the daemon host and the client part runs inside the Paseo app.
 
 ## Requirements
 
@@ -39,7 +64,7 @@ On Paseo 0.13 or later the plugin shows its text in the app's language, English,
 
 ## Settings
 
-In Settings → Plugins, open the ⋯ menu of Prompt suggestions and choose Settings. The settings are shared by every client of the host:
+Open **Settings → Plugins → Prompt suggestions**. In older apps, choose **Settings** from the plugin's ⋯ menu. These settings apply to every client of the host.
 
 - **Suggest for**: All agents, the default, or Claude agents only. Choose Claude agents only to keep conversations with Codex, OpenCode and other agents from being sent to Anthropic.
 - **Model**: Latest Haiku (the default), Latest Sonnet or Latest Opus, which follow the newest model of each family, or a specific Claude model from the list Paseo offers for Claude agents. Larger models predict more slowly and use more of your Claude usage.

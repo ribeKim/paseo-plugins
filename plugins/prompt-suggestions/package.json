@@ -3,6 +3,7 @@
   "version": "0.3.0",
   "files": [
     "paseo-plugin.json",
+    "tsconfig.json",
     "OVERVIEW.md",
     "OVERVIEW.*.md",
     "CHANGELOG.md",

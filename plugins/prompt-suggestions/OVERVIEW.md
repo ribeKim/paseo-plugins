@@ -12,7 +12,7 @@ On Paseo 0.13 or later the plugin shows its text in the app's language, English,
 
 ## Settings
 
-In Settings → Plugins, open the ⋯ menu of Prompt suggestions and choose Settings. The settings are shared by every client of the host:
+Open **Settings → Plugins → Prompt suggestions**. In older apps, choose **Settings** from the plugin's ⋯ menu. These settings apply to every client of the host.
 
 - **Suggest for**: All agents, the default, or Claude agents only. Choose Claude agents only to keep conversations with Codex, OpenCode and other agents from being sent to Anthropic.
 - **Model**: Latest Haiku (the default), Latest Sonnet or Latest Opus, which follow the newest model of each family, or a specific Claude model from the list Paseo offers for Claude agents. Larger models predict more slowly and use more of your Claude usage.

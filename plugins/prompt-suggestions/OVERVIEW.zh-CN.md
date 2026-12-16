@@ -12,7 +12,7 @@
 
 ## 设置
 
-在“设置 → 插件”里，打开“提示词建议”的 ⋯ 菜单并选择“设置”。这些设置由同一主机的所有客户端共享：
+在“设置 → 插件”里打开“Prompt suggestions”（提示词建议）。在旧版应用中，请从插件的 ⋯ 菜单中选择“设置”。这些设置由同一主机的所有客户端共享。
 
 - **为哪些 Agent 生成建议**：所有 Agent（默认），或仅 Claude Agent。选择仅 Claude Agent，可以避免把你和 Codex、OpenCode 等其他 Agent 的对话发给 Anthropic。
 - **模型**：最新 Haiku（默认）、最新 Sonnet 或最新 Opus，它们会跟随各系列的最新模型；也可以从 Paseo 为 Claude Agent 提供的列表里选一个具体的 Claude 模型。更大的模型预测更慢，也会消耗更多 Claude 用量。

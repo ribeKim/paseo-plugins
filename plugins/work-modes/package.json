@@ -11,6 +11,7 @@
   },
   "files": [
     "paseo-plugin.json",
+    "tsconfig.json",
     "OVERVIEW.md",
     "OVERVIEW.*.md",
     "CHANGELOG.md",
