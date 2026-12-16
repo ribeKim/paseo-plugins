@@ -1,4 +1,4 @@
-import { useActionHandler, useActionScope, useRpc, type PluginWorkspacePanelProps } from "@getpaseo/plugin/client";
+import { useActionHandler, useActionScope, useRpc } from "@getpaseo/plugin/client";
 import { Modal, useToast } from "@getpaseo/plugin/client/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
@@ -11,14 +11,16 @@ export type Page = "branches" | "history" | "details";
 export type Selection = typeof workingId | Range;
 export type Preview = { file: Change; source: Source };
 type Request = { state: Snapshot; action: Action };
+type Draft = { summary: string; body: string };
 type Props = {
-  state: Snapshot; width: number; plugin: PluginWorkspacePanelProps;
+  state: Snapshot; width: number; workspaceId: string;
+  setModified?: (modified: boolean) => void;
   queryKey: string[]; refreshing: boolean; children: ReactNode;
 };
 
-function useRepository({ state, plugin, width, queryKey, refreshing }: Props) {
+function useRepository({ state, workspaceId, setModified, width, queryKey, refreshing }: Props) {
   const { compact, t } = useUI();
-  const { workspaceId, tab: { setModified } } = plugin;
+  const queryClient = useQueryClient();
   const [page, setPage] = useState<Page>("history");
   const [navHidden, setNavHidden] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
@@ -26,13 +28,20 @@ function useRepository({ state, plugin, width, queryKey, refreshing }: Props) {
   const [reference, setReference] = useState<GitRef | null>(null);
   const [comparison, setComparison] = useState<string | null>(null);
   const [preview, setPreview] = useState<Preview | null>(null);
-  const [draft, setDraft] = useState({ summary: "", body: "" });
+  // A standalone screen can switch workspaces without a tab to guard its draft.
+  // Keep its draft in this client's cache, separate from the workspace panel.
+  const draftKey = [...queryKey, "screen-draft"];
+  const [draft, updateDraft] = useState<Draft>(() =>
+    (!setModified && queryClient.getQueryData<Draft>(draftKey)) || { summary: "", body: "" });
+  function setDraft(next: Draft) {
+    updateDraft(next);
+    if (!setModified) queryClient.setQueryData(draftKey, next);
+  }
   const [dialog, setDialog] = useState<Request | null>(null);
   const [search, setSearch] = useState("");
   const [failure, setFailure] = useState<Error | null>(null);
   const [jump, setJump] = useState(0);
   const toast = useToast();
-  const queryClient = useQueryClient();
   const send = useRpc(actionRpc);
   const wide = !compact && width >= 1020;
   const dirty = changedCount(state);
@@ -44,6 +53,7 @@ function useRepository({ state, plugin, width, queryKey, refreshing }: Props) {
     : state.remotes.includes("origin") ? "origin" : state.remotes[0] ?? "";
   const unsaved = !!(draft.summary || draft.body);
   useEffect(() => {
+    if (!setModified) return;
     setModified(unsaved);
     return () => setModified(false);
   }, [setModified, unsaved]);

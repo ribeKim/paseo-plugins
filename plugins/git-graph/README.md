@@ -1,6 +1,6 @@
 # Git 그래프 · Git Graph for Paseo
 
-한 탭에서 브랜치 이력을 살펴보고, 두 커밋을 비교하고, 원하는 수정 구간만 골라 커밋할 수 있습니다.
+Paseo 사이드바에서 브랜치 이력을 살펴보고, 두 커밋을 비교하고, 원하는 수정 구간만 골라 커밋할 수 있습니다.
 
 ## Paseo에서 설치하기
 
@@ -16,9 +16,11 @@ Paseo 앱과 데몬 모두 0.21.4 이상이어야 하며, 데몬이 실행되는
 
 ## 열기
 
-Git 저장소가 있는 워크스페이스에서 **새 탭 → Git 그래프**를 선택하세요. Mac에서는 `⌘K`, Windows와 Linux에서는 `Ctrl+K`를 눌러 **Git 그래프 열기**를 검색해도 됩니다.
+왼쪽 사이드바 하단의 **Git 그래프**를 누르세요. 일정처럼 오른쪽에 전용 화면이 열립니다. 상단의 워크스페이스 이름을 누르면 프로젝트 이름, 브랜치 또는 경로로 다른 저장소를 찾을 수 있습니다.
 
-![브랜치 목록, 커밋 그래프, 작업 트리](assets/history-ko.png)
+![왼쪽 사이드바에서 연 Git 그래프와 워크스페이스 선택 버튼](assets/sidebar-ko.png)
+
+항목이 보이지 않으면 **설정 → 사이드바 → 푸터 → Git 그래프**를 켜세요. 현재 워크스페이스 안에서는 **새 탭 → Git 그래프** 또는 명령 센터(`⌘K` / `Ctrl+K`)의 **Git 그래프 열기**로도 열 수 있습니다.
 
 ## 자주 쓰는 작업
 
@@ -68,7 +70,9 @@ Select **Install**. Check the plugin and host before allowing it to run. Both th
 
 ## Use
 
-Open **New tab → Git Graph** in a Git workspace, or search for **Open Git Graph** with `Cmd+K` or `Ctrl+K`. The left branch list filters history. Select the current branch in the toolbar to switch branches.
+Select **Git Graph** at the bottom of the sidebar to open a dedicated screen. Use the workspace name at the top to change repositories. If the row is hidden, enable **Settings → Sidebar → Footer → Git Graph**.
+
+For a tab in your current workspace, use **New tab → Git Graph** or search for **Open Git Graph** with `Cmd+K` or `Ctrl+K`. The branch list filters history. Select the current branch in the toolbar to switch branches.
 
 Select **Changes**, open a file and stage whole files or individual text hunks. Review the index before committing. Push is a separate action. See the [English guide](OVERVIEW.md) for screenshots, shortcuts and limits.
 

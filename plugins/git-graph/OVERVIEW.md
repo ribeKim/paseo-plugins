@@ -1,8 +1,12 @@
 # Git Graph
 
-Open **New tab → Git Graph** in a Git workspace, or search for **Open Git Graph** in the Command Center. Inspect branches, compare commits and prepare a commit in the same tab. Narrow panels use separate tabs for branches, history and details.
+Select **Git Graph** at the bottom of the sidebar to open a dedicated screen. If the row is hidden, enable **Settings → Sidebar → Footer → Git Graph**.
 
-![Commit graph and working tree](assets/history.png)
+![Git Graph opened from the sidebar](assets/sidebar.png)
+
+Press the workspace name at the top to choose another Git repository or worktree. Search by project, workspace, branch or path. The first visit opens a recent Git workspace. The app remembers your last selection per host during the session.
+
+To work in a tab instead, select **New tab → Git Graph** in your workspace or search for **Open Git Graph** in the Command Center. Commit drafts in the dedicated screen and the workspace tab are separate.
 
 ## Explore history
 

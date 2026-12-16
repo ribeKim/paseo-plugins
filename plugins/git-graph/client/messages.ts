@@ -2,6 +2,10 @@ import { defineTranslations } from "@getpaseo/plugin/client";
 
 const en = {
   title: "Git Graph", open: "Open Git Graph", loading: "Reading repository…", retry: "Retry",
+  selectWorkspace: "Choose a Git workspace", switchWorkspace: "Switch workspace",
+  findWorkspace: "Search projects, workspaces or branches", noWorkspaces: "No Git workspaces",
+  addWorkspace: "Use Add project in the sidebar to open a Git repository on this host.",
+  workspaceGone: "This workspace is no longer available. Choose another workspace.",
   unavailable: "Could not open repository", outside: "Open a Git working tree in this workspace to see its history.",
   refresh: "Refresh", repository: "Repository", branches: "Branches", history: "History", details: "Details",
   all: "All branches", searchRefs: "Filter branches and tags", local: "Local", remote: "Remotes", tag: "Tags",
@@ -53,6 +57,10 @@ const en = {
 
 const ko: Record<keyof typeof en, string> = {
   title: "Git 그래프", open: "Git 그래프 열기", loading: "저장소 불러오는 중…", retry: "다시 시도",
+  selectWorkspace: "Git 워크스페이스 선택", switchWorkspace: "워크스페이스 전환",
+  findWorkspace: "프로젝트·워크스페이스·브랜치 검색", noWorkspaces: "Git 워크스페이스가 없습니다",
+  addWorkspace: "사이드바에서 프로젝트 추가를 눌러 이 호스트의 Git 저장소를 여세요.",
+  workspaceGone: "이 워크스페이스를 열 수 없습니다. 다른 워크스페이스를 선택하세요.",
   unavailable: "저장소를 열 수 없습니다", outside: "이력을 보려면 Git 저장소가 있는 워크스페이스를 여세요.",
   refresh: "새로고침", repository: "저장소", branches: "브랜치", history: "이력", details: "상세",
   all: "모든 브랜치", searchRefs: "브랜치·태그 검색", local: "로컬", remote: "원격", tag: "태그",

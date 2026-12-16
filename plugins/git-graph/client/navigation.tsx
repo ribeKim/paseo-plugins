@@ -1,5 +1,5 @@
 import { FlatList, Icon, ScrollView } from "@getpaseo/plugin/client/ui";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { View } from "react-native";
 import type { GitRef, Stash } from "../shared/git";
 import { workingId } from "../shared/graph";
@@ -94,7 +94,7 @@ export function Branches({ checkout }: { checkout?: () => void }) {
   </View>;
 }
 
-export function Toolbar() {
+export function Toolbar({ picker }: { picker?: ReactNode }) {
   const { c, t, divider, compact } = useUI();
   const { state, dirty, range, select, toggleNav, request, refresh, refreshing, pending,
     width, defaultRemote, page, setPage, setPreview, preview } = useRepo();
@@ -126,10 +126,12 @@ export function Toolbar() {
   }
 
   return <>
+    {picker && tiny && <View style={{ ...line, ...divider, paddingHorizontal: 8, minHeight: 43 }}>{picker}</View>}
     <View style={{ ...row, ...divider, gap: tiny ? 2 : 8, paddingHorizontal: tiny ? 5 : 10,
       minHeight: compact ? 50 : 52, backgroundColor: c.surface1 }}>
       {!compact && <Button icon="PanelLeft" label={t("showRefs")} onPress={toggleNav} />}
-      {roomy && <View style={{ ...line, maxWidth: "17%" }}>
+      {picker && !tiny && <View style={{ ...row, maxWidth: roomy ? "23%" : "26%" }}>{picker}</View>}
+      {!picker && roomy && <View style={{ ...line, maxWidth: "17%" }}>
         <Icon name="FolderGit2" size={17} color={c.foregroundMuted} />
         <Label bold>{state.repository}</Label>
         <Icon name="ChevronRight" color={c.foregroundMuted} size={13} />
