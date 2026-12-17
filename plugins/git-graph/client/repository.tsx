@@ -5,6 +5,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { actionRpc, type Action, type Change, type GitRef, type Range, type Snapshot, type Source } from "../shared/git";
 import { changedCount, tracking, unavailable } from "../shared/actions";
 import { workingId } from "../shared/graph";
+import { toggleFolders, type FileView } from "./file-tree";
 import { DesignContext, useUI } from "./ui";
 
 export type Page = "branches" | "history" | "details";
@@ -28,6 +29,16 @@ function useRepository({ state, workspaceId, setModified, width, queryKey, refre
   const [reference, setReference] = useState<GitRef | null>(null);
   const [comparison, setComparison] = useState<string | null>(null);
   const [preview, setPreview] = useState<Preview | null>(null);
+  const viewKey = [...queryKey, "file-view"];
+  const [fileView, updateView] = useState<FileView>(() => queryClient.getQueryData<FileView>(viewKey) ?? "tree");
+  const [collapsedFolders, setCollapsedFolders] = useState<ReadonlySet<string>>(() => new Set());
+  function setFileView(view: FileView) {
+    updateView(view);
+    queryClient.setQueryData(viewKey, view);
+  }
+  function fold(keys: readonly string[]) {
+    setCollapsedFolders((current) => toggleFolders(current, keys));
+  }
   // A standalone screen can switch workspaces without a tab to guard its draft.
   // Keep its draft in this client's cache, separate from the workspace panel.
   const draftKey = [...queryKey, "screen-draft"];
@@ -174,6 +185,7 @@ function useRepository({ state, workspaceId, setModified, width, queryKey, refre
 
   return {
     state, selected, range, dirty, filter, select, browse, jump, comparison, compare, swap,
+    fileView, setFileView, collapsedFolders, fold,
     width, wide, page, setPage, navHidden, toggleNav, navOpen, setNavOpen, search, setSearch, scope,
     preview, setPreview, draft, setDraft, workspaceId, queryKey, refresh, refreshing,
     failure, setFailure, dialog, setDialog, request, submit: mutation.mutate,

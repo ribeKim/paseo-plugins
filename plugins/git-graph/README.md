@@ -26,13 +26,14 @@ Paseo 앱과 데몬 모두 0.21.4 이상이어야 하며, 데몬이 실행되는
 
 | 하려는 작업 | 사용 방법 |
 | --- | --- |
+| 변경 파일을 폴더별로 보기 | **작업 트리 → 트리**에서 폴더를 눌러 접거나 펼칩니다. **목록**으로 바꾸면 각 파일의 경로가 함께 표시됩니다. |
 | 브랜치 이력 보기 | 왼쪽 목록에서 브랜치를 선택합니다. 현재 작업 브랜치는 유지됩니다. |
 | 브랜치 전환 | 상단의 현재 브랜치 이름을 누르고 전환할 브랜치를 선택합니다. |
 | 두 커밋 비교 | 첫 번째 커밋을 선택하고 **비교**를 누른 뒤 두 번째 커밋을 선택합니다. |
 | 파일 일부만 커밋 | **변경 사항**에서 파일을 열고 **이 구간 스테이징**을 누릅니다. 스테이징된 목록을 확인하고 요약을 입력한 다음 커밋합니다. |
 | 원격에 반영 | **푸시**를 누르고 대상 원격 저장소와 브랜치를 확인합니다. |
 
-![변경 전후를 나란히 보고 구간별로 스테이징하는 화면](assets/diff-ko.png)
+![폴더별 변경 파일과 스테이징 상태](assets/worktree-ko.png)
 
 [한국어 사용 안내](OVERVIEW.ko.md) · [English guide](OVERVIEW.md) · [변경 이력](CHANGELOG.md)
 
@@ -74,7 +75,7 @@ Select **Git Graph** at the bottom of the sidebar to open a dedicated screen. Us
 
 For a tab in your current workspace, use **New tab → Git Graph** or search for **Open Git Graph** with `Cmd+K` or `Ctrl+K`. The branch list filters history. Select the current branch in the toolbar to switch branches.
 
-Select **Changes**, open a file and stage whole files or individual text hunks. Review the index before committing. Push is a separate action. See the [English guide](OVERVIEW.md) for screenshots, shortcuts and limits.
+Select **Changes** and use **Tree** to browse changed files by folder or **List** to show a flat list with paths. Open a file and stage whole files or individual text hunks. Review the index before committing. Push is a separate action. See the [English guide](OVERVIEW.md) for screenshots, shortcuts and limits.
 
 ## Data and limits
 

@@ -1,12 +1,12 @@
 {
   "id": "git-graph",
   "name": "Git Graph",
-  "media": ["assets/sidebar.png", "assets/history.png", "assets/diff.png"],
+  "media": ["assets/sidebar.png", "assets/worktree.png", "assets/history.png", "assets/diff.png"],
   "description": "Browse the commit graph, review diffs, stage files, commit and sync branches in your workspace.",
   "translations": {
     "ko": {
       "name": "Git 그래프",
-      "media": ["assets/sidebar-ko.png", "assets/history-ko.png", "assets/diff-ko.png"],
+      "media": ["assets/sidebar-ko.png", "assets/worktree-ko.png", "assets/history-ko.png", "assets/diff-ko.png"],
       "description": "워크스페이스에서 브랜치와 커밋 그래프를 탐색하고 변경 검토, 스테이징, 커밋, 동기화를 처리합니다."
     }
   },

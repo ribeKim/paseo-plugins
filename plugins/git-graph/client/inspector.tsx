@@ -1,48 +1,15 @@
 import { useRpc } from "@getpaseo/plugin/client";
 import { copyText, FlatList, Icon, TextInput, useToast } from "@getpaseo/plugin/client/ui";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { View, type TextStyle } from "react-native";
-import { inspectRpc, type Change, type Inspection, type Range, type Source } from "../shared/git";
+import { inspectRpc, type Inspection, type Range } from "../shared/git";
 import { workingId } from "../shared/graph";
+import { ChangeRow, FileViewControls } from "./file-list";
+import { changeRows, visibleRows, type ChangeEntry } from "./file-tree";
 import { RefBadge } from "./history";
 import { useRepo } from "./repository";
-import { Avatar, Button, Click, Count, Label, Notice, errorMessage, fill, line, mix, row, useUI } from "./ui";
-
-function FileRow({ file, source }: { file: Change; source: Source }) {
-  const { t, c, compact, sm, shade } = useUI();
-  const { preview, setPreview, pending, request, state } = useRepo();
-  const { path, status } = file;
-  const i = path.lastIndexOf("/");
-  const label = status === "M" ? t("modified") : status === "A" ? t("added") : status === "D" ? t("deleted")
-    : status === "?" ? t("untracked") : status === "R" ? t("renamed") : t("changed");
-  const color = source.kind === "conflict" || status === "D" ? c.statusDanger
-    : "A?".includes(status) ? c.statusSuccess : c.statusWarning;
-  const toggle = source.kind === "staged" ? "unstage" : "stage";
-  const active = preview?.file.path === path && preview.source.kind === source.kind;
-  const grouped = file.previous ? file.previous + " → " + path : path.slice(0, i);
-  return <View style={{ ...row, paddingHorizontal: 6, minHeight: compact ? 47 : 37, gap: 2,
-    backgroundColor: active ? shade : undefined }}>
-    <Click label={t("diff") + " " + label + " " + path} selected={active}
-      onPress={() => setPreview({ file, source })}
-      style={{ ...line, ...fill, alignSelf: "stretch", paddingHorizontal: 6, paddingVertical: 6, borderRadius: 5 }}>
-      <View style={{ backgroundColor: mix(color, c.surface1, 0.14), minWidth: 19, height: 19, borderRadius: 4,
-        alignItems: "center", justifyContent: "center", paddingHorizontal: 3 }}>
-        <Label bold code color={mix(color, c.foreground, 0.8)} style={{ fontSize: Math.max(10, sm - 1) }}>{status}</Label>
-      </View>
-      <View style={fill}>
-        <Label small={!compact}>{path.slice(i + 1)}</Label>
-        {(i >= 0 || !!file.previous) && <Label small muted style={{ fontSize: Math.max(10, sm - 1) }}>{grouped}</Label>}
-      </View>
-      {file.added != null && file.added > 0 && <Label small code color={c.statusSuccess}>+{file.added}</Label>}
-      {file.removed != null && file.removed > 0 && <Label small code color={c.statusDanger}>−{file.removed}</Label>}
-      {file.added === null && <Label small muted>{t("binary")}</Label>}
-    </Click>
-    {(source.kind === "staged" || source.kind === "unstaged") &&
-      <Button icon={toggle === "stage" ? "Plus" : "Minus"} label={t(toggle) + " " + path} small
-        disabled={pending || !!state.operation || !!state.conflicts.length} onPress={() => request({ kind: toggle, path })} />}
-  </View>;
-}
+import { Avatar, Button, Click, Count, Label, Notice, errorMessage, fill, line, row, useUI } from "./ui";
 
 function CommitForm() {
   const { c, t, base, sm, compact } = useUI();
@@ -70,28 +37,40 @@ function CommitForm() {
 }
 
 type Section = "staged" | "unstaged" | "conflict";
-type WorkingItem = { section: Section; key: string; file?: Change; count: number };
+type WorkingItem = { section: Section; key: string; entry?: ChangeEntry; count: number };
 
 function WorkingTree() {
   const { c, t, divider, compact } = useUI();
-  const { state, dirty, request, pending } = useRepo();
+  const { state, dirty, request, pending, fileView, collapsedFolders } = useRepo();
   const [closed, setClosed] = useState<Partial<Record<Section, boolean>>>({});
   const blocked = !!state.operation || !!state.conflicts.length;
-  const entries: WorkingItem[] = [];
-  for (const section of ["conflict", "unstaged", "staged"] as const) {
-    const files = section === "conflict" ? state.conflicts : state[section];
-    const count = files.length;
-    if (!count && section === "conflict") continue;
-    entries.push({ section, key: section, count });
-    if (!closed[section]) entries.push(...files.map((file) => ({ section, key: section + ":" + file.path, file, count })));
-  }
+  const { groups, folders } = useMemo(() => {
+    const groups = (["conflict", "unstaged", "staged"] as const).map((section) => {
+      const files = section === "conflict" ? state.conflicts : state[section];
+      return { section, count: files.length, rows: changeRows(files, section, fileView) };
+    });
+    const folders = groups.flatMap(({ rows }) => rows.filter((entry) => entry.kind === "folder").map((entry) => entry.key));
+    return { groups, folders };
+  }, [state.conflicts, state.unstaged, state.staged, fileView]);
+  const entries = useMemo(() => {
+    const items: WorkingItem[] = [];
+    for (const { section, count, rows } of groups) {
+      if (!count && section === "conflict") continue;
+      items.push({ section, key: section, count });
+      if (closed[section]) continue;
+      for (const entry of visibleRows(rows, collapsedFolders)) {
+        items.push({ section, key: entry.key, count, entry });
+      }
+    }
+    return items;
+  }, [groups, closed, collapsedFolders]);
   function render({ item }: { item: WorkingItem }) {
-    const { section, count, file } = item;
-    if (file) return <FileRow file={file} source={{ kind: section, revision: state.revision }} />;
+    const { section, count, entry } = item;
+    if (entry) return <ChangeRow entry={entry} source={{ kind: section, revision: state.revision }} />;
     const stage = section === "unstaged";
     const title = t(stage ? "stageAll" : "unstageAll");
     return <View style={{ ...row, ...divider, backgroundColor: c.surface1, paddingHorizontal: 6 }}>
-      <Click label={t(section)} onPress={() => setClosed({ ...closed, [section]: !closed[section] })}
+      <Click label={t(section)} expanded={!closed[section]} onPress={() => setClosed({ ...closed, [section]: !closed[section] })}
         style={{ ...line, flex: 1, minHeight: compact ? 44 : 37, paddingHorizontal: 4 }}>
         <Icon name={closed[section] ? "ChevronRight" : "ChevronDown"} size={14} color={c.foregroundMuted} />
         <Label bold small>{t(section)}</Label>
@@ -102,10 +81,12 @@ function WorkingTree() {
     </View>;
   }
   return <>
-    <View style={{ ...line, ...divider, paddingHorizontal: 13, minHeight: 49 }}>
-      <Icon name="Files" size={16} color={c.foregroundMuted} />
-      <Label bold style={fill}>{t("working")}</Label>
-      <Count value={dirty} />
+    <View style={{ ...line, ...divider, paddingHorizontal: 10, minHeight: 49 }}>
+      <View style={{ ...line, ...fill }}>
+        <Label bold>{t("working")}</Label>
+        <Count value={dirty} />
+      </View>
+      <FileViewControls folders={folders} />
     </View>
     {(blocked || !state.branch) && <View style={{ ...divider, gap: 5, padding: 12 }}>
       {state.operation && <Label bold color={c.statusWarning}>{t("operation")} · {state.operation}</Label>}
@@ -119,7 +100,7 @@ function WorkingTree() {
   </>;
 }
 
-function CommitInfo({ range, detail }: { range: Range; detail: Inspection }) {
+function CommitInfo({ range, detail, folders }: { range: Range; detail: Inspection; folders: string[] }) {
   const { t, c, colors, locale, divider, base } = useUI();
   const { state, filter, select, request, comparison, compare, swap, pending } = useRepo();
   const { hash, stash } = range;
@@ -195,12 +176,13 @@ function CommitInfo({ range, detail }: { range: Range; detail: Inspection }) {
       {range.base && <Button small label={t("swap")} icon="ArrowRightLeft" onPress={swap} />}
       <Button small label={t("stop")} icon="X" onPress={() => compare(null)} />
     </View>}
-    <View style={{ ...line, ...divider, backgroundColor: c.surface1, minHeight: 38, paddingHorizontal: 12 }}>
+    <View style={{ ...line, ...divider, backgroundColor: c.surface1, minHeight: 43, paddingHorizontal: 10 }}>
       <Label bold small>{t("files")}</Label>
       <Count value={detail.files.length} />
-      <View style={fill} />
       <Label small code color={c.statusSuccess}>+{totals.added}</Label>
       <Label small code color={c.statusDanger}>−{totals.removed}</Label>
+      <View style={fill} />
+      <FileViewControls folders={folders} iconsOnly />
     </View>
   </>;
 }
@@ -216,10 +198,21 @@ function CommitDetails({ range }: { range: Range }) {
   if (result.isPending) return <Notice title={t("loading")} icon="GitCommitHorizontal" />;
   if (result.isError) return <Notice title={t("failed")} detail={errorMessage(result.error, t)} icon="CircleAlert" danger
     action={<Button label={t("retry")} text={t("retry")} onPress={() => void result.refetch()} />} />;
-  const detail = result.data;
-  return <FlatList style={fill} data={detail.files} keyExtractor={(file) => file.path}
-    ListHeaderComponent={<CommitInfo range={range} detail={detail} />}
-    renderItem={({ item }) => <FileRow file={item} source={{ kind: "history", range }} />}
+  return <CommitFiles range={range} detail={result.data} />;
+}
+
+function CommitFiles({ range, detail }: { range: Range; detail: Inspection }) {
+  const { t } = useUI();
+  const { fileView, collapsedFolders } = useRepo();
+  const { rows, folders } = useMemo(() => {
+    const rows = changeRows(detail.files, "history:" + range.hash + ":" + (range.base ?? ""), fileView);
+    const folders = rows.filter((entry) => entry.kind === "folder").map((entry) => entry.key);
+    return { rows, folders };
+  }, [detail.files, fileView, range.hash, range.base]);
+  const visible = useMemo(() => visibleRows(rows, collapsedFolders), [rows, collapsedFolders]);
+  return <FlatList style={fill} data={visible} keyExtractor={(entry) => entry.key}
+    ListHeaderComponent={<CommitInfo range={range} detail={detail} folders={folders} />}
+    renderItem={({ item }) => <ChangeRow entry={item} source={{ kind: "history", range }} />}
     ListEmptyComponent={<Label small muted style={{ padding: 15 }}>{t("noFiles")}</Label>} />;
 }
 

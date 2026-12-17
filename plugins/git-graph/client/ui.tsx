@@ -69,15 +69,16 @@ export function Label({ children, color, muted, small, bold, code, style, lines 
   }, style]}>{children}</Text>;
 }
 
-export function Click({ label, children, onPress, disabled, selected, style, hover, testID }: {
+export function Click({ label, children, onPress, disabled, selected, expanded, style, hover, testID }: {
   label: string; children: ReactNode; onPress: () => void; disabled?: boolean; selected?: boolean;
+  expanded?: boolean;
   style?: ViewStyle; hover?: string; testID?: string;
 }) {
   const { c, shade } = useUI();
   const [over, setOver] = useState(false);
   const [focused, setFocused] = useState(false);
   return <Pressable accessibilityRole="button" accessibilityLabel={label} testID={testID}
-    accessibilityState={{ disabled: !!disabled, selected: !!selected }}
+    accessibilityState={{ disabled: !!disabled, selected: !!selected, expanded }}
     disabled={disabled} onPress={onPress} onHoverIn={() => setOver(true)} onHoverOut={() => setOver(false)}
     onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
     style={({ pressed }) => ({

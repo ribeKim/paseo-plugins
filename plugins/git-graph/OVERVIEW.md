@@ -16,6 +16,14 @@ Lines connect commits to their parents. A hollow circle marks a merge. A dashed 
 
 Press `Cmd+F` or `Ctrl+F` to search titles, authors, hashes and references. Use `J` and `K` to move through the results and `Esc` to leave a diff or clear a search. History loads in pages of 150 commits. Each search request scans up to 2,500 commits and returns up to 150 matches. Use **Search older commits** to continue.
 
+## Browse changed files by folder
+
+Open **Changes** and switch between **Tree** and **List** in the working tree. Tree is the default. Each folder shows the number of changed files under it. The same controls are available beside **Changed files** when inspecting or comparing commits.
+
+![Nested folders and changed-file counts](assets/worktree.png)
+
+Select a folder to expand or collapse it. The arrow button beside the view switcher expands or collapses all folders. Staged and unstaged folders fold independently. **Stage all** and **Unstage all** still include files in collapsed folders.
+
 ## Prepare a commit
 
 ![Side-by-side diff with hunk controls](assets/diff.png)
